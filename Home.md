@@ -2,9 +2,20 @@ Welcome to the crypto_fluctuations wiki!
 
 The code in this project is generally well commented, but if you want to have an overlook of what each different file is doing, this Wiki will help you navigate our source code.
 
+##### Table of Contents  
+* [servinglayer.py: Telegram Bot Serving Layer for Cryptocurrency Predictor ](#servinglayer)  
+* [projecttoolbox.py: Project Toolbox: project-wide utility functions](#projecttoolbox) 
+* [predictor.py: Cryptocurrency Price Trend Predictor](#predictor)
+* [notifier.py: MQTT Subscriber and Notification sender](#notifier)
+* [historicingestion.py: Data Ingestion: MQTT Subscriber and SQL inserter](#historicingestion)
+* [database.py: Database Management Utilities for Cryptocurrency Predictor](#database)
+* [apihistoricprices.py: CoinGecko API price history Scraper and MQTT Publisher](#apihistoricprices)
+* [apicurrentpercentages.py: CoinGecko API Current Price Scraper and MQTT Publisher](#apicurrentpercentages)
 
 
 ---------------------------------------------------------------- 
+<a name="servinglayer"/>
+
 ## servinglayer.py 
 ### Telegram Bot Serving Layer for Cryptocurrency Predictor
 
@@ -13,6 +24,7 @@ Functionalities included:
 * Setting persistent states and settings for each user  
 
 ----------------------------------------------------------------
+<a name="projecttoolbox"/>
 
 ## projecttoolbox.py 
 ### Project Toolbox: project-wide utility functions
@@ -22,6 +34,7 @@ Functions currently included:
 * sanitizecoinput: Checks if the input list contains only coins that are listed in the CoinGecko API. 
 
 ----------------------------------------------------------------
+<a name="predictor"/>
 
 ## predictor.py
 ### Cryptocurrency Price Trend Predictor
@@ -35,6 +48,8 @@ Functionalities include:
 
 
 ----------------------------------------------------------------
+<a name="notifier"/>
+
 ## notifier.py 
 ### MQTT Subscriber and Notification sender
 
@@ -51,6 +66,8 @@ Other functionalities:
     * The MQTT subscriber is working in QOS 1
 
 -----------------------
+<a name="historicingestion"/>
+
 ## historicingestion.py
 ### Data Ingestion: MQTT Subscriber and SQL inserter
 
@@ -66,6 +83,8 @@ Other functionalities:
 * The MQTT subscriber is able to read different topics, this is because a customized topic is made by the publisher for each crypto.
 
 -------------------------------------------------------------------
+<a name="database"/>
+
 ## database.py 
 ### Database Management Utilities for Cryptocurrency Predictor
 
@@ -75,6 +94,8 @@ This module contains the utility class used in order to interact with the SQL da
 This module also contains a wrapper class to manage prices predictions data stored in a local json file (class Predictions)
 
 -------------------------------------------------------------------
+<a name="apihistoricprices"/>
+
 ## apihistoricprices.py
 ### CoinGecko API price history Scraper and MQTT Publisher
 
@@ -85,6 +106,8 @@ Core features:
 * Messages are sent in QOS 1
 
 -------------------------------------------------------------------
+<a name="apicurrentpercentages"/>
+
 ## apicurrentpercentages.py
 ### CoinGecko API Current Price Scraper and MQTT Publisher
 
