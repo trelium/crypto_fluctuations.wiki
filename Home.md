@@ -40,12 +40,13 @@ Functionalities include:
 This scripts acts as the subscriber of the "percentagechange" MQTT topic.
 After that it processes the messages by looking which user should be notified about change of prices
 and sends a notification to that user.
+
 Core features:
-    * Subscribes to the mqtt topic with a static client id.
-    * Sends a notification to the user for each given crytpo if:
-        * their desired percentage of change has been met
-        * they have "active" in the dbo.users set as TRUE
-        * No notification for this crypto has been sent to the user today (used to not overload the user with information)
+* Subscribes to the mqtt topic with a static client id.
+* Sends a notification to the user for each given crytpo if:
+    * their desired percentage of change has been met
+    * they have "active" in the dbo.users set as TRUE
+    * No notification for this crypto has been sent to the user today (used to not overload the user with information)
 Other functionalities:
     * The MQTT subscriber is working in QOS 1
 
@@ -59,26 +60,19 @@ Core features:
     * Subscribes to the specific topic of each crypto
     * Loads data into the SQL efficiently
 Other functionalities:
-    * Can read the MQTT messages without inserting data into the SQL. Can be useful if you are planning to use
-      the API data for other purposes.
-    * Filters input data: data that is not properly formatted or that is already present in the pricehistory table
-      will not be considered.
+    * Can read the MQTT messages without inserting data into the SQL. Can be useful if you are planning to use the API data for other purposes.
+    * Filters input data: data that is not properly formatted or that is already present in the pricehistory table will not be considered.
     * The MQTT subscriber is working in QOS 1
-    * The MQTT subscriber is able to read different topics, this is because a customized topic is made
-    by the publisher for each crypto.
+    * The MQTT subscriber is able to read different topics, this is because a customized topic is made by the publisher for each crypto.
 
 -------------------------------------------------------------------
 ## database.py 
 ### Database Management Utilities for Cryptocurrency Predictor
 
-This module contains the utility class used in order to interact with 
-the SQL database instance. This stores: 
-    * Table priceshistory: historic price data for set of cryptos.
-        Interface for this table is provided by UsersSQL class.
-    * Table users: user's chat states and preferences 
-        Interface for this table is provided by PricesSQL class.
-This module also contains a wrapper class to manage prices predictions 
-data stored in a local json file (class Predictions)
+This module contains the utility class used in order to interact with the SQL database instance. This stores: 
+* Table priceshistory: historic price data for set of cryptos. Interface for this table is provided by UsersSQL class.
+* Table users: user's chat states and preferences Interface for this table is provided by PricesSQL class.
+This module also contains a wrapper class to manage prices predictions data stored in a local json file (class Predictions)
 
 -------------------------------------------------------------------
 ## apihistoricprices.py
