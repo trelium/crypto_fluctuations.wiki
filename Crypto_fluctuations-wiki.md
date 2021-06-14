@@ -1,6 +1,11 @@
-Developed by Riccardo Improta, Jacopo Mocellin
-University of Trento - June 2021.
+Crypto_fluctuations wiki
 -------
+Developed by Riccardo Improta, Jacopo Mocellin
+
+University of Trento - June 2021
+
+***
+
 
 Welcome to the crypto_fluctuations wiki!
 
