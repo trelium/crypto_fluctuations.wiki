@@ -1,5 +1,7 @@
 Welcome to the crypto_fluctuations wiki!
 
+The code in this project is generally well commented, but if you want to have an overlook of what each different file is doing, this Wiki will help you navigate our source code.
+
 
 
 ---------------------------------------------------------------- 
