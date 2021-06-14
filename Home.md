@@ -6,7 +6,7 @@ Welcome to the crypto_fluctuations wiki!
 ## servinglayer.py 
 ### Telegram Bot Serving Layer for Cryptocurrency Predictor
 
-Functionalities include:
+Functionalities included:
 * Acquiring price prediction preferences from the user 
 * Setting persistent states and settings for each user  
 
@@ -24,8 +24,7 @@ Functions currently included:
 ## predictor.py
 ### Cryptocurrency Price Trend Predictor
 
-Script taking care of computing price trend predictions for the 
-Cryptocurrency Predictor service. 
+Script taking care of computing price trend predictions for the Cryptocurrency Predictor service. 
 
 Functionalities include:
 * Ingesting time series data for a set of cryptocurrencies
@@ -38,8 +37,7 @@ Functionalities include:
 ### MQTT Subscriber and Notification sender
 
 This scripts acts as the subscriber of the "percentagechange" MQTT topic.
-After that it processes the messages by looking which user should be notified about change of prices
-and sends a notification to that user.
+After that it processes the messages by looking which user should be notified about change of prices and sends a notification to that user.
 
 Core features:
 * Subscribes to the mqtt topic with a static client id.
@@ -57,13 +55,13 @@ Other functionalities:
 This scripts takes care of the actual ingestion of data and inserts the data into the SQL table "priceshistory".
 For more details about the actual SQL queries, consult the class PricesSQL of database.py 
 Core features:
-    * Subscribes to the specific topic of each crypto
-    * Loads data into the SQL efficiently
+* Subscribes to the specific topic of each crypto
+* Loads data into the SQL efficiently
 Other functionalities:
-    * Can read the MQTT messages without inserting data into the SQL. Can be useful if you are planning to use the API data for other purposes.
-    * Filters input data: data that is not properly formatted or that is already present in the pricehistory table will not be considered.
-    * The MQTT subscriber is working in QOS 1
-    * The MQTT subscriber is able to read different topics, this is because a customized topic is made by the publisher for each crypto.
+* Can read the MQTT messages without inserting data into the SQL. Can be useful if you are planning to use the API data for other purposes.
+* Filters input data: data that is not properly formatted or that is already present in the pricehistory table will not be considered.
+* The MQTT subscriber is working in QOS 1
+* The MQTT subscriber is able to read different topics, this is because a customized topic is made by the publisher for each crypto.
 
 -------------------------------------------------------------------
 ## database.py 
@@ -78,26 +76,23 @@ This module also contains a wrapper class to manage prices predictions data stor
 ## apihistoricprices.py
 ### CoinGecko API price history Scraper and MQTT Publisher
 
-This script scrapes the data of the CoinGecko API and publishes that data to the correct
-MQTT topic. The data includes the price history of each selected crypto.
+This script scrapes the data of the CoinGecko API and publishes that data to the correct MQTT topic. The data includes the price history of each selected crypto.
 Core features:
-    * Scrapes the price history for any number of cryptos and any number of days
-    * Publishes the crypto data into a customized MQTT topic called scraper/<name of the crypto>
-    * Messages are sent in QOS 1
+* Scrapes the price history for any number of cryptos and any number of days
+* Publishes the crypto data into a customized MQTT topic called scraper/<name of the crypto>
+* Messages are sent in QOS 1
 
 -------------------------------------------------------------------
 ## apicurrentpercentages.py
 ### CoinGecko API Current Price Scraper and MQTT Publisher
 
-This scripts scrapes the current price data from the CoinGecko API, compares it to the price of 
-the day before, calculates the percentage change for each given coin and publishes the percentage
-change in an MQTT topic.
+This scripts scrapes the current price data from the CoinGecko API, compares it to the price of the day before, calculates the percentage change for each given coin and publishes the percentage change in an MQTT topic.
 The data includes the current price of each crypto the user is interested in.
 Core features:
-    * Scrapes the current price of each crypto in the users table.
-    * Compares it to the day before price and calculates the percentage change
-    * The percentage change of all coins is sent by a dictionary data structure
-    * Publishes the crypto data into a customized MQTT topic called percentagechange
-    * The day before prices are saved in a json and updated daily by historicingestion.py
-    * Messages are sent in QOS 1
+* Scrapes the current price of each crypto in the users table.
+* Compares it to the day before price and calculates the percentage change
+* The percentage change of all coins is sent by a dictionary data structure
+* Publishes the crypto data into a customized MQTT topic called percentagechange
+* The day before prices are saved in a json and updated daily by historicingestion.py
+* Messages are sent in QOS 1
 
