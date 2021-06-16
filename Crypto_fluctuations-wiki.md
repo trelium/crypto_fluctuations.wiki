@@ -1,5 +1,5 @@
 
-Developed by Riccardo Improta, Jacopo Mocellin
+Developed by Jacopo Mocellin, Riccardo Improta
 
 University of Trento - June 2021
 
@@ -38,6 +38,7 @@ Functionalities included:
 This module contains utility functions that need to be called by multiple other files.
 Functions currently included:
 * sanitizecoinput: Checks if the input list contains only coins that are listed in the CoinGecko API. 
+* savesupportedcoins: saves the supportedcoins in a json for fast lookup - we noticed that the API is not as fast as just loading the json, so that is why we're using this system.
 
 ----------------------------------------------------------------
 <a name="predictor"/>
