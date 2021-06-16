@@ -167,7 +167,7 @@ Core features:
 -------------------------------------------------------------------
 <a name="firstscraping"/>
 
-## first-historic-scraping.py
+## first-history-scraping.py
 ### First price history scraper to populate the SQL
 
 This script relies on apihistoricprices.py and it is advisable to refer to that script to enhance the code.
