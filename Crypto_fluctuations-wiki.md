@@ -179,4 +179,3 @@ the functioning of the prediction.
 * The prediction needs 320 data points at minimum to operate.
 * It is suggested to not overly increase the number of days that are being scraped because the coingecko API does
 not support complete history of many of the less used coins. Moreover, take into consideration that the ingestion of more than 1k days of data per coin might result in long execution time.
-"""
