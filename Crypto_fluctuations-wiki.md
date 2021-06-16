@@ -20,9 +20,9 @@ The code in this project is generally well commented, but if you want to have an
 * [apicurrentpercentages.py: CoinGecko API Current Price Scraper and MQTT Publisher](#apicurrentpercentages)
 
 
-
----------------------------------------------------------------- 
 <a name="running"/>
+---------------------------------------------------------------- 
+
 
 ## Running the code
 
@@ -39,6 +39,19 @@ This project offers different services that can be run separately:
 The MQTT services run at QOS 1, as such they can be run synchronously or asynchronously.
 
 The other services, _predictor.py_,_projecttoolbox.py_ and _database.py_ , manage some back-end processes and as such it is not necessary for the user to run them.
+
+### Environment
+
+This project requires Python 3.
+
+
+### Requirements
+
+The libraries defined in the `requirements.txt` file should be installed.
+
+```bash
+pip install -r requirements.txt
+```
 
 ---------------------------------------------------------------- 
 <a name="servinglayer"/>
