@@ -28,9 +28,12 @@ The code in this project is generally well commented, but if you want to have an
 ## Running the code
 
 This project offers different services that can be run separately:
-* These two services should be run once a day:
-	* _apihistoricprices.py_ is used to scrape the price histories and publishes the in a customized 	scraper/<name of the crypto> topic
-	* _historicingestion.py_ subscribes to the aforementioned topics and loads the data in a Microsoft SQL 	Server table
+* For the first setup, it is recommended to populate the database to ensure correct predictions. To do so, run the script _first-history-scraping.py_ before (or together with) _historicingestion.py_ .
+
+* These two services should be run sequentially once a day (preferably at 00:01 GMT+0, given that the "closing day" for cryptos is at midnight GMT+0)
+    * _apihistoricprices.py_ is used to scrape the price histories and publishes the in a customized 	scraper/<name of the crypto> topic
+    * _historicingestion.py_ subscribes to the aforementioned topics and loads the data in a Microsoft SQL 	Server table
+    * _predictor.py_ makes the price predictions for the current day.
 
 * These three services will run until manually stopped:
 	* _apicurrentpercentages.py_ calculates the daily price percentage change of each crypto and sends them in 	a 	"percentagechange" MQTT Topic
