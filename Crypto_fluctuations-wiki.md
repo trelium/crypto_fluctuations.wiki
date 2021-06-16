@@ -9,6 +9,7 @@ University of Trento - June 2021
 The code in this project is generally well commented, but if you want to have an overlook of what each different file is doing, this Wiki will help you navigate our source code.
 
 ##### Table of Contents  
+* [Running the code](#running)
 * [servinglayer.py: Telegram Bot Serving Layer for Cryptocurrency Predictor ](#servinglayer)  
 * [projecttoolbox.py: Project Toolbox: project-wide utility functions](#projecttoolbox) 
 * [predictor.py: Cryptocurrency Price Trend Predictor](#predictor)
@@ -17,7 +18,7 @@ The code in this project is generally well commented, but if you want to have an
 * [database.py: Database Management Utilities for Cryptocurrency Predictor](#database)
 * [apihistoricprices.py: CoinGecko API price history Scraper and MQTT Publisher](#apihistoricprices)
 * [apicurrentpercentages.py: CoinGecko API Current Price Scraper and MQTT Publisher](#apicurrentpercentages)
-* [Running the code](#running)
+
 
 
 ---------------------------------------------------------------- 
